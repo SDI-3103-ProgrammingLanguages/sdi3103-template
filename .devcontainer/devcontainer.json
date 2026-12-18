@@ -1,0 +1,73 @@
+{
+  "name": "SDI 3103 Programming Languages",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
+
+  // Toolchains installed as devcontainer features. Versions are pinned to the
+  // numbers verify_setup.sh checks for -- if you bump one, bump the other.
+  //
+  // Python and Java are deliberately NOT features; both come from apt in
+  // post-create.sh, because Ubuntu 24.04 already ships exactly the versions
+  // verify_setup.sh wants (python3 3.12.3, openjdk-21-jdk 21.0.11).
+  //   - The python feature source-compiles CPython on this base image
+  //     (./configure && make on 2 cores, 4-6 min).
+  //   - The java feature resolves JDKs through SDKMAN's API at build time.
+  //     On 2026-08-22 that returned an EMPTY version list and hard-failed the
+  //     whole build with 'Version 21 not found. Available versions:', which
+  //     drops the Codespace into a recovery container with no toolchains at
+  //     all. apt has no such runtime dependency.
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "22"
+    },
+    "ghcr.io/devcontainers/features/go:1": {
+      "version": "latest",
+      // Skips building gopls, staticcheck, revive, dlv and five more from
+      // source (3-6 min on 2 cores); the course uses none of them. This key is
+      // spelled in raw env-var form on purpose -- the go feature declares no
+      // matching camelCase option, it only reads $INSTALL_GO_TOOLS.
+      "INSTALL_GO_TOOLS": "false"
+    },
+    "ghcr.io/devcontainers/features/rust:1": {
+      "version": "latest",
+      "profile": "minimal"
+    },
+    // Not needed by students in the browser, but the base image ships no SSH
+    // server, and without one `gh codespace ssh`, `gh codespace cp` and
+    // `gh codespace logs` all fail -- which is how an instructor inspects or
+    // pulls files from a student's Codespace when helping them debug.
+    "ghcr.io/devcontainers/features/sshd:1": {
+      "version": "latest"
+    }
+  },
+
+  // python3, gcc, elixir, sqlite3 and the pip/npm packages come from here.
+  "postCreateCommand": "bash .devcontainer/post-create.sh",
+  "waitFor": "postCreateCommand",
+
+  // Smallest Codespaces machine type. Keeping students on 2-core stretches
+  // their 180 free core-hours across the semester.
+  "hostRequirements": {
+    "cpus": 2,
+    "memory": "8gb",
+    "storage": "32gb"
+  },
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "charliermarsh.ruff",
+        "golang.go",
+        "rust-lang.rust-analyzer",
+        "redhat.java",
+        "JakeBecker.elixir-ls",
+        "alexcvzz.vscode-sqlite"
+      ],
+      "settings": {
+        "terminal.integrated.defaultProfile.linux": "bash"
+      }
+    }
+  },
+
+  "remoteUser": "vscode"
+}

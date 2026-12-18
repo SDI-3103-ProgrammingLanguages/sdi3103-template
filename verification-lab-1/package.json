@@ -1,0 +1,10 @@
+{
+  "name": "verification-lab-1",
+  "private": true,
+  "description": "SDI 3103, Verification Lab 1: static analysis on fleetdesk.ts",
+  "devDependencies": {
+    "eslint": "9.39.5",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.74.0"
+  }
+}

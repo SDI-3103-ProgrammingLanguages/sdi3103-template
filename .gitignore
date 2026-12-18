@@ -1,0 +1,33 @@
+# Compiled output
+*.o
+*.out
+*.class
+*.beam
+*.js.map
+
+# Binaries and build output from the manual build commands in the README.
+# (hello/run_all.sh builds into a temp dir and leaves nothing behind.)
+hello/build/
+hello/hello
+hello/hello_c
+hello/hello_rs
+
+# Rust
+target/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node
+node_modules/
+
+# Editor / OS noise
+.DS_Store
+.vscode/settings.json
+
+# Instructor handoff notes -- not student-facing
+SDI3103-Template-Repo-Handoff.md
