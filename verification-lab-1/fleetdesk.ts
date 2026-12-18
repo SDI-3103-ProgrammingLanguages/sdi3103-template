@@ -45,7 +45,7 @@ const fleet: Car[] = [
 
 const riders: Rider[] = [
   { id: "R-1", name: "Dana Aud", carsHeld: 0, email: "dana@ou.edu" },
-  { id: "R-2", name: "Moe Bone", carsHeld: 2 },
+  { id: "R-2", name: "Moe Park", carsHeld: 2 },
 ];
 
 // Turn one line of text from the app's queue into a request we can work with.
